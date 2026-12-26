@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burnout Radar — Spot the Burn Before It Steals Your Spark</title>
+  <meta
+    name="description"
+    content="Burnout Radar is an AI-integrated student wellness and lifestyle application designed to help college students track habits, spot early signs of burnout, and build calmer routines."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect width='28' height='28' rx='7' fill='%231d4ed8'/%3E%3Ccircle cx='14' cy='14' r='9.5' stroke='%23ffffff' stroke-width='1.6' opacity='0.4'/%3E%3Ccircle cx='14' cy='14' r='5.8' stroke='%23ffffff' stroke-width='1.6' opacity='0.78'/%3E%3Ccircle cx='14' cy='14' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="Burnout Radar home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.28" />
+            <circle cx="14" cy="14" r="7.5" stroke="currentColor" stroke-width="1.7" opacity="0.62" />
+            <circle cx="14" cy="14" r="3" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">Burnout Radar</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#features" id="nav-features">Features</a>
+        <a href="#pulse-check" id="nav-pulse">Pulse Check</a>
+        <a href="#journey" id="nav-journey">Lab Journey</a>
+        <a href="#team" id="nav-team">Team</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#pulse-check" class="btn btn-primary btn-sm" id="nav-cta">Try Check-In</a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#features">Features</a>
+      <a href="#pulse-check">Pulse Check</a>
+      <a href="#journey">Lab Journey</a>
+      <a href="#team">Team</a>
+      <a href="#pulse-check" class="btn btn-primary">Try Check-In</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Student Wellness · AEC17 Innovation Lab</p>
+          <h1>
+            Spot the burn <em class="serif-accent">before</em> it steals your spark.
+          </h1>
+          <p class="hero-subtitle">
+            College moves fast. Your peace shouldn’t fall behind. Burnout Radar blends smart daily planning, quick mood check-ins, and AI wellness insights—so you thrive, not just survive.
+          </p>
+          <div class="hero-buttons">
+            <a href="#pulse-check" class="btn btn-primary" id="hero-check-btn">
+              Check Your Pulse
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#journey" class="btn btn-outline" id="hero-journey-btn">Explore the Story</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>6</dt>
+              <dd>Wellness modules in one calm app</dd>
+            </div>
+            <div>
+              <dt>12</dt>
+              <dd>Design concepts distilled to one</dd>
+            </div>
+            <div>
+              <dt>3</dt>
+              <dd>Campus stakeholder interviews</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media reveal reveal-delay">
+          <div class="image-frame hero-image-frame">
+            <img
+              src="assets/hero-student.jpg"
+              alt="Calm college student studying at a sunlit white desk with a royal blue notebook"
+            />
+            <div class="media-caption">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Daily Balance</strong>
+                <span>Steady pace · Early breaks active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto Band -->
+    <section class="manifesto-band" aria-label="Core message">
+      <div class="container manifesto-inner reveal">
+        <p class="manifesto-quote">
+          “Late nights aren’t a badge of honor. Quiet exhaustion shouldn’t be <em class="serif-accent">normal</em>.”
+        </p>
+        <p class="manifesto-hmw">
+          <span>How Might We:</span> Help college students recognise and monitor their stress levels and lifestyle habits before they experience severe burnout?
+        </p>
+      </div>
+    </section>
+
+    <!-- Empathy & Problem Section -->
+    <section class="section" id="problem">
+      <div class="container split-grid">
+        <div class="split-media reveal">
+          <div class="image-frame radar-frame">
+            <img
+              src="assets/radar-concept.jpg"
+              alt="Minimalist cobalt blue and frosted glass concentric radar illustration"
+            />
+          </div>
+        </div>
+
+        <div class="split-copy reveal reveal-delay">
+          <p class="eyebrow">Why We Built It</p>
+          <h2>Pressure sneaks in quietly. Awareness brings you back.</h2>
+          <p class="section-lead">
+            College students juggle deadlines, irregular sleep, and digital noise—often realising they’re running on empty only after motivation disappears.
+          </p>
+
+          <div class="empathy-grid" aria-label="Student empathy map">
+            <article class="empathy-item">
+              <span class="empathy-tag">Says</span>
+              <p>“I have too much work to complete.”</p>
+            </article>
+            <article class="empathy-item">
+              <span class="empathy-tag">Thinks</span>
+              <p>“I don’t know how to manage everything.”</p>
+            </article>
+            <article class="empathy-item">
+              <span class="empathy-tag">Does</span>
+              <p>Procrastinates, studies irregularly, and drifts into distractions.</p>
+            </article>
+            <article class="empathy-item">
+              <span class="empathy-tag">Feels</span>
+              <p>Stressed, overwhelmed, tired, and quietly demotivated.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Core Features -->
+    <section class="section section-tinted" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What’s Inside</p>
+          <h2>Six calm tools. <em class="serif-accent">One</em> clearer semester.</h2>
+          <p class="section-lead">
+            Built to feel like a quiet study partner—fast to log, simple to read, and free from noisy notifications.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+                <path d="M8 3v4M16 3v4M4 10h16M8.5 14.5l2 2 4.5-4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Prioritised Daily Planner</h3>
+            <p>Rank assignments by urgency and importance so every morning opens with clarity instead of chaos.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75" />
+                <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 10h.01M15 10h.01" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Quick Mood Check-In</h3>
+            <p>Tap how you feel and your stress level in seconds—designed to take less effort than unlocking your phone.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3a6 6 0 0 0 6 6c0 4.5-3 9-6 12-3-3-6-7.5-6-12a6 6 0 0 0 6-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                <path d="M12 9v4l2.5 1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Habit &amp; Sleep Tracker</h3>
+            <p>Follow sleep schedules, study blocks, and real breaks with gentle nudges that support consistency.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M3 12h3.5l2.5-6 4 12 2.5-6H21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>AI Burnout Assessment</h3>
+            <p>Spotting subtle dips in rest, focus, and mood early—before routine stress turns into deep fatigue.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Personalised AI Tips</h3>
+            <p>Actionable, student-sized suggestions for pacing deadlines, resetting sleep, and unwinding after exams.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 19h16M7 15v-4M12 15V7M17 15v-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Weekly Wellness Report</h3>
+            <p>Visual trends connecting mood, sleep, and productivity—easy to skim every Sunday evening.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Showcase -->
+    <section class="section">
+      <div class="container editorial-stack">
+        <div class="split-grid">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Built for Balance</p>
+            <h2>Breathe between chapters. Your grades won’t miss ten minutes—your mind will.</h2>
+            <p class="section-lead">
+              Productivity thrives on rhythm, not relentless sprints. Burnout Radar pairs focused study intervals with intentional rest cues so energy lasts past midterms.
+            </p>
+            <ul class="clean-list">
+              <li>Zero guilt-tripping streaks or flood of alerts</li>
+              <li>Calm blue-and-white interface engineered for low visual fatigue</li>
+              <li>Designed around how real semesters ebb and spike</li>
+            </ul>
+          </div>
+          <div class="split-media reveal reveal-delay">
+            <div class="image-frame">
+              <img
+                src="assets/calm-break.jpg"
+                alt="Sunlit university library lounge armchair with pale blue throw blanket and glass of water"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="split-grid split-reverse">
+          <div class="split-media reveal">
+            <div class="image-frame">
+              <img
+                src="assets/study-balance.jpg"
+                alt="Clean white desk flat-lay with open journal, royal blue pen, white headphones, and glass of water"
+              />
+            </div>
+          </div>
+          <div class="split-copy reveal reveal-delay">
+            <p class="eyebrow">Shaped by Feedback</p>
+            <h2>Less noise. More clarity. Every revision earned.</h2>
+            <p class="section-lead">
+              After testing the Burnout Radar prototype with students, seven clear design priorities guided our refined experience:
+            </p>
+            <ul class="revision-list">
+              <li><strong>Simple navigation</strong> — get anywhere in one effortless tap.</li>
+              <li><strong>Task prioritisation</strong> — separate urgent work from background noise.</li>
+              <li><strong>Frictionless mood logs</strong> — capture how you feel in seconds.</li>
+              <li><strong>Smart reminders</strong> — quiet nudges that build lasting habits.</li>
+              <li><strong>Personalised guidance</strong> — relevant advice, not generic quotes.</li>
+              <li><strong>Lighter notifications</strong> — never add to the overwhelm you’re solving.</li>
+              <li><strong>Readable weekly reports</strong> — trends you understand at a glance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Burnout Radar Pulse Check -->
+    <section class="section section-sky" id="pulse-check">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Interactive Prototype</p>
+          <h2>60 seconds to check your <em class="serif-accent">pulse</em>.</h2>
+          <p class="section-lead">
+            Move the sliders below to explore how Burnout Radar evaluates your daily rhythm, generates personalised guidance, and plots your weekly balance.
+          </p>
+        </div>
+
+        <div class="studio-panel reveal">
+          <!-- Controls Column -->
+          <div class="studio-controls">
+            <div class="control-block">
+              <span class="control-label">How are you feeling right now?</span>
+              <div class="mood-selector" role="group" aria-label="Select current mood">
+                <button type="button" class="mood-btn" data-mood="energized" id="mood-energized">Energized</button>
+                <button type="button" class="mood-btn is-active" data-mood="steady" id="mood-steady">Steady</button>
+                <button type="button" class="mood-btn" data-mood="stretched" id="mood-stretched">Stretched</button>
+                <button type="button" class="mood-btn" data-mood="drained" id="mood-drained">Drained</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="slider-header">
+                <label for="sleep-slider" class="control-label">Average sleep last 3 nights</label>
+                <span class="slider-value" id="sleep-value">7.0 hrs</span>
+              </div>
+              <input id="sleep-slider" type="range" min="3" max="10" step="0.5" value="7" class="blue-slider" />
+            </div>
+
+            <div class="control-block">
+              <div class="slider-header">
+                <label for="study-slider" class="control-label">Focused study hours today</label>
+                <span class="slider-value" id="study-value">5.0 hrs</span>
+              </div>
+              <input id="study-slider" type="range" min="1" max="12" step="0.5" value="5" class="blue-slider" />
+            </div>
+
+            <div class="control-block">
+              <div class="slider-header">
+                <label for="breaks-slider" class="control-label">Breaks &amp; screen-free balance</label>
+                <span class="slider-value" id="breaks-value">6 / 10</span>
+              </div>
+              <input id="breaks-slider" type="range" min="1" max="10" step="1" value="6" class="blue-slider" />
+            </div>
+
+            <div class="control-block">
+              <div class="slider-header">
+                <label for="deadlines-slider" class="control-label">Deadlines this week</label>
+                <span class="slider-value" id="deadlines-value">3 tasks</span>
+              </div>
+              <input id="deadlines-slider" type="range" min="0" max="8" step="1" value="3" class="blue-slider" />
+            </div>
+
+            <!-- Compact Priority Planner -->
+            <div class="planner-block">
+              <div class="planner-header">
+                <span class="control-label">Mini Priority Planner</span>
+                <span class="planner-count" id="planner-count">2 remaining</span>
+              </div>
+              <form class="planner-form" id="planner-form">
+                <input
+                  type="text"
+                  id="task-input"
+                  placeholder="Add an assignment or break…"
+                  aria-label="New task name"
+                  maxlength="60"
+                />
+                <select id="task-priority" aria-label="Task priority">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Med</option>
+                  <option value="low">Low</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm" id="add-task-btn">Add</button>
+              </form>
+              <ul class="task-list" id="task-list"></ul>
+            </div>
+          </div>
+
+          <!-- Readout Column -->
+          <div class="studio-readout">
+            <div class="gauge-wrap">
+              <svg class="radar-gauge" viewBox="0 0 220 220" aria-hidden="true">
+                <circle cx="110" cy="110" r="96" fill="none" stroke="#E5EFFB" stroke-width="1.5" />
+                <circle cx="110" cy="110" r="82" fill="none" stroke="#E5EFFB" stroke-width="12" />
+                <circle
+                  id="gauge-arc"
+                  cx="110"
+                  cy="110"
+                  r="82"
+                  fill="none"
+                  stroke="#1D4ED8"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-dasharray="515.22"
+                  stroke-dashoffset="128"
+                  transform="rotate(-90 110 110)"
+                />
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-score" id="radar-score">75</span>
+                <span class="gauge-unit">Balance Score</span>
+              </div>
+            </div>
+
+            <div class="risk-summary">
+              <span class="risk-label" id="risk-badge">Low Risk · Steady Rhythm</span>
+              <p class="risk-copy" id="risk-summary-text">
+                Your habits show a healthy balance between focus and recovery. Keep protecting your sleep window.
+              </p>
+            </div>
+
+            <div class="ai-box">
+              <span class="ai-box-title">Personalised AI Recommendations</span>
+              <ul id="ai-tips-list"></ul>
+            </div>
+
+            <div class="weekly-box">
+              <div class="weekly-header">
+                <span>Weekly Balance Snapshot</span>
+                <span id="weekly-avg">Avg: 74</span>
+              </div>
+              <div class="bar-chart" id="weekly-chart" aria-label="7-day balance bar chart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design Thinking Journey -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Design Thinking Lab · AEC17</p>
+          <h2>Built <em class="serif-accent">with</em> students, not just for them.</h2>
+          <p class="section-lead">
+            Follow our ten-activity journey across the five Stanford Design Thinking phases—from first campus interview to working interactive prototype.
+          </p>
+        </div>
+
+        <div class="journey-shell reveal">
+          <div class="phase-tabs" role="tablist" aria-label="Design thinking phases">
+            <button type="button" role="tab" aria-selected="true" class="phase-tab is-active" data-phase="empathize" id="tab-empathize">
+              <span>01</span> Empathize
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="phase-tab" data-phase="define" id="tab-define">
+              <span>02</span> Define
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="phase-tab" data-phase="ideate" id="tab-ideate">
+              <span>03</span> Ideate
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="phase-tab" data-phase="prototype" id="tab-prototype">
+              <span>04</span> Prototype
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="phase-tab" data-phase="test" id="tab-test">
+              <span>05</span> Test
+            </button>
+          </div>
+
+          <div class="phase-panel" id="phase-panel" role="tabpanel" aria-live="polite">
+            <div class="phase-panel-main">
+              <p class="eyebrow" id="phase-activity">Activity 1–3</p>
+              <h3 id="phase-title">Listening to real student &amp; faculty experiences</h3>
+              <p id="phase-desc">
+                We conducted structured empathy interviews with a lecturer, a current college student, and a senior student to uncover how academic pressure builds during a semester and why early signs of burnout go unnoticed.
+              </p>
+            </div>
+            <ul class="phase-highlights" id="phase-highlights"></ul>
+          </div>
+        </div>
+
+        <div class="stakeholders reveal">
+          <h3 class="subsection-title">Voices that shaped Burnout Radar</h3>
+          <div class="stakeholder-grid">
+            <article class="stakeholder-card">
+              <span class="stakeholder-set">Interview Set 1</span>
+              <h4>Mrs. Annamani K</h4>
+              <p class="stakeholder-role">Lecturer · St Aloysius PU College, Mangalore</p>
+              <p class="stakeholder-focus">Shared faculty perspectives on declining motivation, classroom engagement under pressure, and how colleges can foster wellness awareness.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span class="stakeholder-set">Interview Set 2</span>
+              <h4>Mr. John D’souza</h4>
+              <p class="stakeholder-role">College Student · RUAS, Bangalore</p>
+              <p class="stakeholder-focus">Discussed balancing assignments with personal time, studying despite exhaustion, and the everyday challenge of spotting burnout early.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span class="stakeholder-set">Interview Set 3</span>
+              <h4>Ms. Kiani Sharma</h4>
+              <p class="stakeholder-role">Senior Student · MSRIT, Bangalore</p>
+              <p class="stakeholder-focus">Reflected on adjusting to college academics, routine shifts during exams, and practical advice for juniors protecting their balance.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section section-tinted" id="team">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">The People Behind It</p>
+          <h2>Five minds. One mission: <em class="serif-accent">healthier</em> campuses.</h2>
+          <p class="section-lead">
+            A multidisciplinary student team uniting leadership, design, frontend, AI engineering, and user research.
+          </p>
+        </div>
+
+        <div class="team-photo-wrap reveal">
+          <div class="image-frame team-frame">
+            <img
+              src="assets/team-collab.jpg"
+              alt="Five college students collaborating around a bright white studio table with blue sticky notes"
+            />
+          </div>
+        </div>
+
+        <div class="team-grid reveal">
+          <article class="member-card">
+            <span class="member-initial" aria-hidden="true">SV</span>
+            <h3>Shubhankar Verma</h3>
+            <p>Team Leader &amp; Project Collaborator</p>
+          </article>
+          <article class="member-card">
+            <span class="member-initial" aria-hidden="true">SR</span>
+            <h3>Snehil Ranka</h3>
+            <p>UI/UX Designer</p>
+          </article>
+          <article class="member-card">
+            <span class="member-initial" aria-hidden="true">SS</span>
+            <h3>Sinchana S Raju</h3>
+            <p>Frontend Developer</p>
+          </article>
+          <article class="member-card">
+            <span class="member-initial" aria-hidden="true">SA</span>
+            <h3>Sia Anand Babhale</h3>
+            <p>Backend &amp; AI Developer</p>
+          </article>
+          <article class="member-card">
+            <span class="member-initial" aria-hidden="true">SO</span>
+            <h3>Sonam</h3>
+            <p>Research, Testing &amp; Documentation</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="cta-section">
+      <div class="container cta-inner reveal">
+        <h2>Stay sharp. Stay rested. Stay <em class="serif-accent">you</em>.</h2>
+        <p>Your semester deserves energy that lasts from week one to finals.</p>
+        <div class="cta-buttons">
+          <a href="#pulse-check" class="btn btn-white" id="footer-cta-btn">Run Live Pulse Check</a>
+          <a href="#features" class="btn btn-ghost-white" id="footer-features-btn">Review All Features</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.28" />
+              <circle cx="14" cy="14" r="7.5" stroke="currentColor" stroke-width="1.7" opacity="0.62" />
+              <circle cx="14" cy="14" r="3" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-name">Burnout Radar</span>
+        </a>
+        <p class="footer-note">
+          Innovation &amp; Design Thinking Lab (AEC17) · Academic Year 2026–2027. Prototype for wellness awareness only, not medical advice.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#problem">Problem</a>
+        <a href="#features">Features</a>
+        <a href="#pulse-check">Pulse Check</a>
+        <a href="#journey">Lab Journey</a>
+        <a href="#team">Team</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
